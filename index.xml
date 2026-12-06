@@ -1,4 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>QWYNG.dev</title><link>https://qwyng.dev/</link><description>Recent content on QWYNG.dev</description><generator>Hugo</generator><language>ja</language><lastBuildDate>Sat, 19 Sep 2026 20:00:56 +0900</lastBuildDate><atom:link href="https://qwyng.dev/index.xml" rel="self" type="application/rss+xml"/><item><title>新丸子三種の神器 part2</title><link>https://qwyng.dev/posts/sinmaruko_part2/</link><pubDate>Sat, 19 Sep 2026 20:00:56 +0900</pubDate><guid>https://qwyng.dev/posts/sinmaruko_part2/</guid><description>&lt;p&gt;前回&lt;a href="https://qwyng.dev/posts/20230715/"&gt;新丸子の三種の神器&lt;/a&gt;を紹介した。今回はそのpart2である。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>QWYNG.dev</title><link>https://qwyng.dev/</link><description>Recent content on QWYNG.dev</description><generator>Hugo</generator><language>ja</language><lastBuildDate>Thu, 03 Dec 2026 21:51:45 +0900</lastBuildDate><atom:link href="https://qwyng.dev/index.xml" rel="self" type="application/rss+xml"/><item><title>LLMを使ってつくったもの　あるいは消費活動</title><link>https://qwyng.dev/posts/ai_producer_consumer/</link><pubDate>Thu, 03 Dec 2026 21:51:45 +0900</pubDate><guid>https://qwyng.dev/posts/ai_producer_consumer/</guid><description>&lt;p&gt;最近LLMを使ってつくったものをいくつか紹介する。
+使ったモデルはほぼClaudeのOpus 5.5。&lt;/p&gt;
+&lt;h1 id="カードゲーム用のトークン"&gt;カードゲーム用のトークン&lt;/h1&gt;
+&lt;p&gt;カードゲーム用のトークンのデザインの為にLLMを使っている。&lt;br&gt;
+使っているツールはこれ。便利なツール作成者に感謝。
+&lt;a class="gh-card gh-card--repo" href="https://github.com/IsoyaHaruchika/cadquery-claude-tools" target="_blank" rel="noopener"&gt;&lt;img class="gh-card__avatar" src="https://avatars.githubusercontent.com/u/169874820?v=4&amp;s=96" alt="" width="48" height="48" loading="lazy"&gt;
+ &lt;span class="gh-card__body"&gt;
+ &lt;span class="gh-card__repo"&gt;
+ &lt;svg class="gh-card__mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"&gt;&lt;path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/&gt;&lt;/svg&gt;
+ &lt;span&gt;IsoyaHaruchika/&lt;b&gt;cadquery-claude-tools&lt;/b&gt;&lt;/span&gt;
+ &lt;/span&gt;
+ &lt;span class="gh-card__meta"&gt;&lt;span class="gh-card__lang"&gt;Python&lt;/span&gt;
+ &lt;span&gt;★ 2&lt;/span&gt;
+ &lt;span&gt;⑂ 0&lt;/span&gt;
+ &lt;/span&gt;
+ &lt;/span&gt;
+&lt;/a&gt;
+&lt;/p&gt;</description></item><item><title>新丸子三種の神器 part2</title><link>https://qwyng.dev/posts/sinmaruko_part2/</link><pubDate>Sat, 19 Sep 2026 20:00:56 +0900</pubDate><guid>https://qwyng.dev/posts/sinmaruko_part2/</guid><description>&lt;p&gt;前回&lt;a href="https://qwyng.dev/posts/20230715/"&gt;新丸子の三種の神器&lt;/a&gt;を紹介した。今回はそのpart2である。&lt;/p&gt;
 &lt;h2 id="ヌードルズキッチン-ガナーズ"&gt;ヌードルズキッチン ガナーズ&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://x.com/GUNNERS_754"&gt;https://x.com/GUNNERS_754&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://qwyng.dev/posts/sinmaruko_part2/image_hu_b9b2f374604c33e4.webp" srcset="https://qwyng.dev/posts/sinmaruko_part2/image_hu_b9b2f374604c33e4.webp 720w, https://qwyng.dev/posts/sinmaruko_part2/image_hu_bd41cf41a63c516c.webp 1440w" sizes="(max-width: 750px) 96vw, 720px" width="1920" height="1080" alt="ガナーズのラーメン ロッソ" loading="lazy" decoding="async"&gt;&lt;/p&gt;
