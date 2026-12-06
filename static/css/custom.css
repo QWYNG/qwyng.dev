@@ -10,3 +10,35 @@
 .c-article__meta {
     margin-top: 8px;
 }
+/* {{< github >}} card */
+.gh-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 1.4em 0;
+    padding: 14px 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2328;
+    text-decoration: none !important;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: border-color .15s, box-shadow .15s;
+}
+.gh-card:hover { border-color: #8c959f; box-shadow: 0 3px 12px rgba(31, 35, 40, .12); }
+.gh-card__avatar { flex: none; width: 48px; height: 48px; border-radius: 8px; margin: 0 !important; }
+.gh-card--pull .gh-card__avatar, .gh-card--issue .gh-card__avatar { border-radius: 50%; }
+.gh-card__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gh-card__repo { color: #59636e; font-size: 13px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.gh-card__repo b { color: #0969da; }
+.gh-card__num { color: #59636e; }
+.gh-card__title { font-weight: 600; font-size: 16px; color: #1f2328; overflow-wrap: anywhere; }
+.gh-card__desc { font-weight: 400; color: #3d444d; }
+.gh-card__meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; color: #59636e; font-size: 12.5px; }
+.gh-card__lang::before { content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 50%; background: #8c959f; margin-right: 4px; vertical-align: -1px; }
+.gh-card__state { color: #fff; border-radius: 2em; padding: 1px 10px; font-weight: 600; }
+.gh-card__state--open { background: #1f883d; }
+.gh-card__state--merged { background: #8250df; }
+.gh-card__state--closed { background: #cf222e; }
+.gh-card__state--draft { background: #59636e; }

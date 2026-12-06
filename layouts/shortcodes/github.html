@@ -1,0 +1,74 @@
+{{- /*
+  GitHub card: {{< github url="https://github.com/owner/repo" >}}
+                {{< github url="https://github.com/owner/repo/pull/123" >}}
+                {{< github repo="owner/repo" >}}
+  Data comes from the GitHub REST API at build time. Set HUGO_GITHUB_TOKEN to avoid the
+  unauthenticated rate limit (60 req/h). If the API is unreachable, a plain card is shown.
+*/ -}}
+{{- $url := .Get "url" | default (.Get 0) | default (printf "https://github.com/%s" (.Get "repo")) -}}
+{{- $parts := split (strings.Trim (urls.Parse $url).Path "/") "/" -}}
+{{- $owner := index $parts 0 -}}
+{{- $name := index $parts 1 -}}
+{{- $kind := "repo" -}}
+{{- $num := "" -}}
+{{- if ge (len $parts) 4 -}}
+  {{- $seg := index $parts 2 -}}
+  {{- if eq $seg "pull" -}}{{- $kind = "pull" -}}{{- $num = index $parts 3 -}}
+  {{- else if eq $seg "issues" -}}{{- $kind = "issue" -}}{{- $num = index $parts 3 -}}
+  {{- end -}}
+{{- end -}}
+{{- $api := printf "https://api.github.com/repos/%s/%s" $owner $name -}}
+{{- if eq $kind "pull" -}}{{- $api = printf "%s/pulls/%s" $api $num -}}
+{{- else if eq $kind "issue" -}}{{- $api = printf "%s/issues/%s" $api $num -}}
+{{- end -}}
+{{- $headers := dict "Accept" "application/vnd.github+json" "User-Agent" "qwyng.dev-hugo" -}}
+{{- with os.Getenv "HUGO_GITHUB_TOKEN" -}}
+  {{- $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) -}}
+{{- end -}}
+{{- $d := dict -}}
+{{- with try (resources.GetRemote $api (dict "headers" $headers)) -}}
+  {{- with .Err -}}
+    {{- warnf "github shortcode: %s: %s" $api . -}}
+  {{- else -}}
+    {{- with .Value -}}{{- $d = . | transform.Unmarshal -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $href := $d.html_url | default $url -}}
+<a class="gh-card gh-card--{{ $kind }}" href="{{ $href }}" target="_blank" rel="noopener">
+  {{- $avatar := "" -}}
+  {{- with $d.owner -}}{{- $avatar = .avatar_url -}}{{- end -}}
+  {{- with $d.user -}}{{- $avatar = .avatar_url -}}{{- end -}}
+  {{- with $avatar }}<img class="gh-card__avatar" src="{{ . }}&s=96" alt="" width="48" height="48" loading="lazy">{{ end }}
+  <span class="gh-card__body">
+    <span class="gh-card__repo">
+      <svg class="gh-card__mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>{{ $owner }}/<b>{{ $name }}</b>{{ with $num }} <span class="gh-card__num">#{{ . }}</span>{{ end }}</span>
+    </span>
+    {{- if eq $kind "repo" }}
+      {{- with $d.description }}<span class="gh-card__title gh-card__desc">{{ . }}</span>{{ end }}
+      {{- if $d }}
+      <span class="gh-card__meta">
+        {{- with $d.language }}<span class="gh-card__lang">{{ . }}</span>{{ end }}
+        <span>★ {{ lang.FormatNumber 0 ($d.stargazers_count | default 0) }}</span>
+        <span>⑂ {{ lang.FormatNumber 0 ($d.forks_count | default 0) }}</span>
+      </span>
+      {{- end }}
+    {{- else }}
+      {{- with $d.title }}<span class="gh-card__title">{{ . }}</span>{{ end }}
+      {{- if $d }}
+        {{- $state := $d.state -}}
+        {{- $label := cond (eq $state "open") "Open" "Closed" -}}
+        {{- if and (eq $kind "pull") $d.merged -}}{{- $state = "merged" -}}{{- $label = "Merged" -}}
+        {{- else if and (eq $kind "pull") $d.draft (eq $d.state "open") -}}{{- $state = "draft" -}}{{- $label = "Draft" -}}
+        {{- else if and (eq $kind "issue") (eq $d.state "closed") (eq $d.state_reason "not_planned") -}}{{- $state = "draft" -}}{{- $label = "Not planned" -}}
+        {{- else if and (eq $kind "issue") (eq $d.state "closed") -}}{{- $state = "merged" -}}{{- $label = "Closed" -}}
+        {{- end }}
+      <span class="gh-card__meta">
+        <span class="gh-card__state gh-card__state--{{ $state }}">{{ cond (eq $kind "pull") "Pull request" "Issue" }} · {{ $label }}</span>
+        {{- with $d.user }}<span>@{{ .login }}</span>{{ end }}
+        {{- with $d.created_at }}<span>{{ time.Format "2006-01-02" . }}</span>{{ end }}
+      </span>
+      {{- end }}
+    {{- end }}
+  </span>
+</a>
