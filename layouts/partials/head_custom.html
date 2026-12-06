@@ -46,4 +46,5 @@
 
 <meta name="twitter:card" content="summary" />
 
-<link rel="stylesheet" href="/css/custom.css" />
+{{- /* cache busting: the URL changes whenever custom.css changes */ -}}
+<link rel="stylesheet" href="/css/custom.css?v={{ (readFile "static/css/custom.css") | md5 | truncate 8 "" }}" />
