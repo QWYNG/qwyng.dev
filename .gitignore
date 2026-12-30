@@ -1,5 +1,5 @@
 .hugo_build.lock
 .idea/
 public/
-resources/_gen/images/
+resources/_gen/
 .qwyng/
