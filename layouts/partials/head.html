@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   {{ $title := .Title | default site.Title }}
-  {{ $description := .Description | default site.Params.subtitle }}
+  {{ $description := partial "description.html" . }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   <meta name="author" content="{{ site.Params.author }}">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ $title }}">
-  <meta name="twitter:description" content="{{ $description | truncate 200 }}">
+  <meta name="twitter:description" content="{{ $description }}">
   {{ with site.Params.twitter }}
   <meta name="twitter:site" content="@{{ . }}">
   <meta name="twitter:creator" content="@{{ . }}">

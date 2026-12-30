@@ -1,0 +1,9 @@
+{{- /* 記事のdescription > 本文の冒頭 > サイトのbio の順で使う */ -}}
+{{- $d := .Description -}}
+{{- if and (not $d) .IsPage -}}
+  {{- $html := replaceRE `(?s)<(script|style|pre)\b.*?</(script|style|pre)>` " " .Content -}}
+  {{- $html = replace $html "<p>/toc</p>" " " -}}
+  {{- $d = $html | plainify | htmlUnescape | replaceRE `https?://\S+` "" | replaceRE `[\s ]+` " " | strings.TrimSpace -}}
+  {{- $d = $d | strings.Truncate 120 "…" | htmlUnescape -}}
+{{- end -}}
+{{- return (string ($d | default site.Params.bio)) -}}
