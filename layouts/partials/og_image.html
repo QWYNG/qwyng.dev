@@ -1,4 +1,4 @@
-{{- /* og_image > images > default_og_image > logo > avatar の順で使う */ -}}
+{{- /* og_image > images > default_og_image の順で使う */ -}}
   {{- $img := "" -}}
 
 {{- if .Params.og_image -}}
@@ -13,10 +13,6 @@
   {{- end -}}
 {{- else if .Site.Params.default_og_image -}}
   {{- $img = .Site.Params.default_og_image -}}
-{{- else if .Site.Params.logo -}}
-  {{- $img = .Site.Params.logo -}}
-{{- else if .Site.Params.avatar -}}
-  {{- $img = .Site.Params.avatar -}}
 {{- end -}}
 
 {{- with $img -}}

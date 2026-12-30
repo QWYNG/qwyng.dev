@@ -7,8 +7,6 @@ googleAnalytics = "G-9JVVYL7X5D"
 
 [params]
   paginate = 5
-  hideWordCount = 1
-  hideReadingTime = 1
 
   # OGP default image (used when page doesn't specify og_image/images)
   # Can be absolute URL (https://...) or a path under /static (e.g. "/android-chrome-384x384.png").
@@ -17,34 +15,10 @@ googleAnalytics = "G-9JVVYL7X5D"
   # Social accounts. Links to these accounts are displayed in the header and footer.
   twitter = "qwyngg"
   github = "QWYNG"
-  # Uncomment and add accounts if needed.
-  # facebook = ""
-  # instagram = ""
-  # googleplus = ""
-  # npm = ""
-  # codepen = ""
-  # dribbble = ""
-  # fivehundredpx = ""
-  # flickr = ""
-  # pinterest = ""
-  # tumblr = ""
-  # vimeo = ""
-  # youtube = ""
-  # linkedin = ""
 
   # Author information
   author = "QWYNG (Hiroaki Osawa)"
-  authorwebsite = "https://qwyng.dev"
-  avatar = "android-chrome-384x384.png"
-  contact = "mailto:hiroaki@qwyng.dev"
   bio = "QWYNG(Hiroaki Osawa)という人間のブログです ワイワイ"
-  
-  # Short subtitle/tagline
-  subtitle = "クワイング"
-  
-  # Logo and favicon
-  logo = "android-chrome-384x384.png"
-  favicon = "favicon.ico"
 
 [menu]
   [[menu.main]]
