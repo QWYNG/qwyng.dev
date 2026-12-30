@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{ $years := (where site.RegularPages "Type" "posts").GroupByDate "2006" }}
+<ul class="years">
+  {{ range $years }}<li><a href="#y{{ .Key }}">{{ .Key }}</a> <span class="muted">{{ len .Pages }}</span></li>
+  {{ end }}
+</ul>
+{{ range $years }}
+<h2 class="year" id="y{{ .Key }}">{{ .Key }}</h2>
+<ul class="archive">
+  {{ range .Pages }}<li><time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}
+{{ end }}

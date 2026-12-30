@@ -15,6 +15,7 @@
   {{ if $isPost }}
   <footer class="post-footer">
     {{ partial "support.html" . }}
+    {{ partial "related.html" . }}
     {{ if or .NextInSection .PrevInSection }}
     <nav class="post-nav" aria-label="前後の記事">
       {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><span>新しい記事</span>{{ .Title }}</a>{{ end }}

@@ -1,5 +1,6 @@
-{{- /* og_image > images > default_og_image の順で使う */ -}}
-  {{- $img := "" -}}
+{{- /* og_image > images > タイトル入りの自動生成画像(記事のみ) > default_og_image の順で使う */ -}}
+{{- $img := "" -}}
+{{- $card := "summary" -}}
 
 {{- if .Params.og_image -}}
   {{- $img = .Params.og_image -}}
@@ -11,6 +12,9 @@
   {{- else -}}
     {{- $img = $imgs -}}
   {{- end -}}
+{{- else if and .IsPage (eq .Type "posts") -}}
+  {{- $img = (partialCached "og_card.html" . .Title).Permalink -}}
+  {{- $card = "summary_large_image" -}}
 {{- else if .Site.Params.default_og_image -}}
   {{- $img = .Site.Params.default_og_image -}}
 {{- end -}}
@@ -33,6 +37,7 @@
     {{- end -}}
   {{- end -}}
 
+  <meta name="twitter:card" content="{{ $card }}">
   <meta property="og:image" content="{{ $imgUrl }}" />
   <meta name="twitter:image" content="{{ $imgUrl }}" />
 {{- end -}}

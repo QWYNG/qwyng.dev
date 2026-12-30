@@ -66,3 +66,7 @@ googleAnalytics = "G-9JVVYL7X5D"
   [[module.mounts]]
     source = "static"
     target = "assets"
+  # OGP画像の素材。サイトには公開されない
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"

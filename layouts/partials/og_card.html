@@ -1,0 +1,35 @@
+{{- /* 記事タイトル入りのOGP画像(1200x630)を作って返す。
+       images.Text は日本語を折り返せないので、行分けは自前でやる。
+       幅は半角の文字数で数える(全角=2、英数字は太字なので少し広めに1.2) */ -}}
+{{- $tokens := findRE `[「『(【〜～]*(?:[!-~]+|[ァ-ヶー]+|[^\s])[、。，．・:：」』)】！？ー…ぁぃぅぇぉっゃゅょ]*|\s+` (replace (replace .Title "～" "〜") "β" "ベータ") -}}
+{{- /* ～(全角チルダ)とβはフォントにないので置き換えている */ -}}
+{{- $size := 0 -}}
+{{- $lines := slice -}}
+{{- range slice (dict "size" 72 "max" 3) (dict "size" 56 "max" 4) (dict "size" 48 "max" 5) -}}
+  {{- if not $size -}}
+    {{- $limit := div 2080.0 .size -}}
+    {{- $lines = slice -}}
+    {{- $line := "" -}}
+    {{- $width := 0.0 -}}
+    {{- range $tokens -}}
+      {{- $ascii := len (findRE `[ -~]` .) -}}
+      {{- $w := add (mul $ascii 1.2) (mul (sub (strings.RuneCount .) $ascii) 2.0) -}}
+      {{- if and $line (gt (add $width $w) $limit) -}}
+        {{- $lines = $lines | append (strings.TrimSpace $line) -}}
+        {{- $line = "" -}}
+        {{- $width = 0.0 -}}
+      {{- end -}}
+      {{- $line = print $line . -}}
+      {{- $width = add $width $w -}}
+    {{- end -}}
+    {{- with strings.TrimSpace $line }}{{ $lines = $lines | append . }}{{ end -}}
+    {{- if le (len $lines) .max }}{{ $size = .size }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $size = $size | default 48 -}}
+{{- $font := resources.Get "og/ZenKakuGothicNew-Bold.ttf" -}}
+{{- /* アイコンは base.png に描き込んである。images.Overlay で重ねると、ビルドのたびに画像のURLが変わってしまう */ -}}
+{{- return (resources.Get "og/base.png" | images.Filter
+  (images.Text (delimit $lines "\n") (dict "font" $font "size" $size "color" "#28222f" "x" 88 "y" 72 "linespacing" (int (mul $size 0.35))))
+  (images.Text site.Title (dict "font" $font "size" 36 "color" "#6d35b5" "x" 200 "y" 498))
+) -}}
