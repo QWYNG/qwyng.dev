@@ -1,0 +1,40 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {{ $title := .Title | default site.Title }}
+  {{ $description := .Description | default site.Params.subtitle }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description | truncate 200 }}">
+  {{ with site.Params.twitter }}
+  <meta name="twitter:site" content="@{{ . }}">
+  <meta name="twitter:creator" content="@{{ . }}">
+  {{ end }}
+  {{ partial "og_image.html" . }}
+
+  {{ partial "favicons.html" . }}
+  {{ with site.Home.OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end }}
+
+  {{- /* staticはassetsにもマウントしてある(hugo.toml)。ファイル名にハッシュが付くのでキャッシュは自動で切り替わる */}}
+  {{ with resources.Get "css/main.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ if .IsPage }}{{ with resources.Get "js/zoom.js" | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}{{ end }}
+
+  {{ if not hugo.IsServer }}{{ partial "analytics.html" . }}{{ end }}
+</head>

@@ -1,19 +1,7 @@
-{{ if or ( $.Param "avatar" ) ( $.Param "author" ) ( $.Param "bio" ) ( $.Param "contact" ) }}
-<aside class="p-author">
-  {{ with ($.Param "avatar") }}
-  <div class="c-avatar p-author__avatar">
-    <img alt="Author Avatar" src="/android-chrome-384x384.png" />
+<aside class="author">
+  <img src="/android-chrome-192x192.png" alt="" width="64" height="64" loading="lazy">
+  <div>
+    <p class="author__name">{{ site.Params.author }}</p>
+    <p>{{ site.Params.bio }}</p>
   </div>
-  {{ end }}
-  {{ if or ( $.Param "author" ) ( $.Param "bio" ) ( $.Param "contact" ) }}
-  <div class="p-author__body">
-    {{ with ($.Param "author") }}
-    <p class="c-title p-author__name ">{{ . }}</p>
-    {{ end }}
-    {{ with ($.Param "bio") }}
-    <p>{{ . }}</p>
-    {{ end }}
-  </div>
-  {{ end }}
 </aside>
-{{ end }}

@@ -2,7 +2,6 @@ baseurl = "https://qwyng.dev"
 languageCode = "ja"
 hasCJKLanguage = true
 title = "QWYNG.dev"
-theme = "hugo_theme_pickles"
 
 googleAnalytics = "G-9JVVYL7X5D"
 
@@ -65,6 +64,14 @@ googleAnalytics = "G-9JVVYL7X5D"
     name = "RSS"
     url = "/index.xml"
     weight = 3
+
+# はてなから移行した記事は本文が生HTMLなので、消すと本文が空になる
+[markup.goldmark.renderer]
+  unsafe = true
+
+# コードの色は static/css/main.css で付ける
+[markup.highlight]
+  noClasses = false
 
 [module]
   [[module.mounts]]

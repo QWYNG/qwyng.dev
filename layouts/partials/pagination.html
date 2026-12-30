@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="ページ送り">
+  <span>{{ with .Prev }}<a href="{{ .URL }}" rel="prev">← 新しい記事</a>{{ end }}</span>
+  <span class="muted">{{ .PageNumber }} / {{ .TotalPages }}</span>
+  <span>{{ with .Next }}<a href="{{ .URL }}" rel="next">古い記事 →</a>{{ end }}</span>
+</nav>
+{{ end }}

@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $isPost := eq .Type "posts" }}
+<article>
+  <header class="post-header">
+    {{ if $isPost }}{{ partial "timestamp.html" . }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .GetTerms "tags" }}
+    <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>
+    {{ end }}
+  </header>
+  {{- /* js-article / p-article__body は旧テーマからの名前。エディタ側が参照していても壊れないよう残す */ -}}
+  <div id="js-article" class="prose p-article__body">
+    {{ partial "content_with_toc.html" . }}
+  </div>
+  {{ if $isPost }}
+  <footer class="post-footer">
+    {{ partial "support.html" . }}
+    {{ if or .NextInSection .PrevInSection }}
+    <nav class="post-nav" aria-label="前後の記事">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><span>新しい記事</span>{{ .Title }}</a>{{ end }}
+      {{ with .PrevInSection }}<a class="post-nav__older" href="{{ .RelPermalink }}" rel="prev"><span>古い記事</span>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{ end }}
+  </footer>
+  {{ else if not .Date.IsZero }}
+  <p class="muted">最終更新 {{ partial "timestamp.html" . }}</p>
+  {{ end }}
+  {{ partial "siteinfo.html" . }}
+</article>
+{{ end }}

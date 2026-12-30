@@ -1,0 +1,14 @@
+<header class="site-header wrap">
+  <a class="site-title" href="{{ "/" | relURL }}">
+    <img src="/android-chrome-192x192.png" alt="" width="36" height="36">
+    <span>{{ site.Title }}</span>
+  </a>
+  <nav aria-label="メインメニュー">
+    <ul>
+      {{ $page := . }}
+      {{ range site.Menus.main.ByWeight }}
+      <li><a href="{{ .URL }}"{{ if eq $page.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+</header>

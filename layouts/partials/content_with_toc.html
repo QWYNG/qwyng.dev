@@ -1,0 +1,11 @@
+{{- /* 本文中の「/toc」だけの段落を目次に置き換える。見出しがなければ何も出さない */ -}}
+{{- $toc := "" -}}
+{{- if .Fragments.Headings -}}
+  {{- /* Hugoの目次は既定でh2からなので、h1(#)を使う記事ではh1から拾う */ -}}
+  {{- $start := 2 -}}
+  {{- range .Fragments.Headings -}}
+    {{- if and .ID (eq .Level 1) -}}{{- $start = 1 -}}{{- end -}}
+  {{- end -}}
+  {{- $toc = printf `<div class="toc"><p class="toc__title">目次</p>%s</div>` (.Fragments.ToHTML $start 3 false) -}}
+{{- end -}}
+{{- replace .Content "<p>/toc</p>" $toc | safeHTML -}}
