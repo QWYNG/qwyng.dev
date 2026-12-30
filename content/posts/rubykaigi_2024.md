@@ -2,6 +2,7 @@
 title: "RubyKaigi 2024 感想"
 date: 2024-05-21T00:00:00+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 RubyKaigi 2024に参加したので気になったセッションの感想を書いたりします。

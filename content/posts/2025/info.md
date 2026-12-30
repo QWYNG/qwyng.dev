@@ -2,6 +2,7 @@
 title: "お気に入りのフィードの話"
 date: 2025-02-16T22:34:27+09:00
 draft: false
+tags: ["diary"]
 ---
 
 [TwitterとYoutubeをやめる記事](https://qwyng.dev/posts/stop_sns/)に書いた通り、RSSリーダを使い始めました。  

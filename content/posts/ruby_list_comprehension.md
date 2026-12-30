@@ -2,6 +2,7 @@
 title: "Rubyのパターンマッチをこうやって使いたい"
 date: 2025-07-19T09:54:04+09:00
 draft: false  
+tags: ["tech", "ruby"]
 ---
 
 Rubyのパターンマッチ、最高です。  

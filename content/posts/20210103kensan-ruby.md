@@ -2,6 +2,7 @@
 title: "『研鑚Rubyプログラミング』β版　を読んだ"
 date: 2022-01-04T15:50:56+09:00
 draft: false
+tags: ["tech", "books", "ruby"]
 ---
 
 タイトルどおりラムダ書籍さんから大好評発売中の[『研鑚Rubyプログラミング』β版](https://www.lambdanote.com/collections/ruby)を読んだ。

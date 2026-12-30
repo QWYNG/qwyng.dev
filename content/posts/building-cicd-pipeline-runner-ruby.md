@@ -2,6 +2,7 @@
 title: "RubyのRactor::Portを用いてCICDパイプラインランナーをスクラッチで実装する"
 date: 2025-11-16T17:08:05+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 先日、HackerNewsで面白い記事を見つけた。  

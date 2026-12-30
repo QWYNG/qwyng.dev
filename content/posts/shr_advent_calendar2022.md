@@ -2,6 +2,7 @@
 title: "Railsでよく使用されるマルチテナントGemのテナントの初期化について"
 date: 2022-12-07
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 

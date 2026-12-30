@@ -4,6 +4,7 @@ date: 2024-12-21T22:07:05+09:00
 draft: false
 description:
 isStarred: false
+tags: ["diary"]
 ---
 
 あまりにもスマホをいじりすぎている。

@@ -2,6 +2,7 @@
 title: "新丸子三種の神器 part2"
 date: 2026-09-19T20:00:56+09:00
 draft: false
+tags: ["diary"]
 ---
 
 

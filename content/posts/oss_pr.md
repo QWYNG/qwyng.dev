@@ -2,6 +2,7 @@
 title: "OSSへの貢献と、PRを送ることへの後ろめたさ"
 date: 2025-06-01T15:19:04+09:00
 draft: false
+tags: ["tech"]
 ---
 
 ## OSSへの貢献

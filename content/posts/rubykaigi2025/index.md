@@ -2,6 +2,7 @@
 title: "RubyKaigi 2025 感想"
 date: 2025-04-18T21:18:58+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 RubyKaigi 2025に参加してきたので感想を書きます！

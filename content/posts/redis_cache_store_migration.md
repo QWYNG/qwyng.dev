@@ -2,6 +2,7 @@
 title: "今更見つけたredis_storeからredis_cache_storeに移行するときの注意点"
 date: 2024-10-03T23:40:47+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 

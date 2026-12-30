@@ -2,6 +2,7 @@
 title: "Google Cloud Runで新リビジョンをデプロイしても、旧リビジョンのSidekiqジョブを中断したくない"
 date: 2026-02-08T00:00:00+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 いろいろ事情があり、Cloud Runのリビジョンで動いているSidekiqの「実行中ジョブの完了を待ってから」旧リビジョンを止めたい、という欲望がありました。  

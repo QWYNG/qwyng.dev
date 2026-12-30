@@ -4,6 +4,7 @@ date: 2025-12-29T14:29:21+09:00
 draft: false
 slug: "2025"
 image: posts/2025_wrap_up/img_1.png
+tags: ["diary"]
 ---
 
 今年のまとめと買ってよかったものランキングを書くぞ。  

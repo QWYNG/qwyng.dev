@@ -60,10 +60,22 @@ googleAnalytics = "G-9JVVYL7X5D"
     weight = 2
 
   [[menu.main]]
+    identifier = "tech"
+    name = "技術"
+    url = "/tags/tech/"
+    weight = 3
+
+  [[menu.main]]
+    identifier = "diary"
+    name = "日記"
+    url = "/tags/diary/"
+    weight = 4
+
+  [[menu.main]]
     identifier = "rss"
     name = "RSS"
     url = "/index.xml"
-    weight = 3
+    weight = 5
 
 # はてなから移行した記事は本文が生HTMLなので、消すと本文が空になる
 [markup.goldmark.renderer]

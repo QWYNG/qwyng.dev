@@ -3,6 +3,7 @@ title: "3Dプリンタを買って一ヶ月で作ったものまとめ"
 date: 2025-12-21T15:00:00+09:00
 og_image: img_3.png
 draft: false
+tags: ["diary"]
 ---
 
 3Dプリンタを買ってから一ヶ月が経ちました。購入したのはBambu Lab P2Sというやつです。

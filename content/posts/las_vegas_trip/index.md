@@ -3,6 +3,7 @@ title: "カードゲーム大会の為に一週間ラスベガスに行ってき
 date: 2026-07-21T15:18:45+09:00
 draft: false
 image: posts/las_vegas_trip/img.png
+tags: ["diary", "game"]
 ---
 
 カードゲーム大会参加のためラスベガスに行ってきた。その記録を残しておく。

@@ -2,6 +2,7 @@
 title: "「Rubyのしくみ　Ruby Under a Microscope」を読んだ"
 date: 2024-04-22T21:44:50+09:00
 draft: false
+tags: ["tech", "books", "ruby"]
 ---
 
 RubyKaigi間近！ということで積読していた[Rubyのしくみ　Ruby Under a Microscope

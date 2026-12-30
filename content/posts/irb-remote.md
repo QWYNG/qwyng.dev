@@ -2,6 +2,7 @@
 title: "リモートプロセスのIrbセッションをローカルプロセスのRelineを使って操作できるirb-remoteというGemを作った"
 date: 2024-05-31T23:33:10+09:00
 draft: false
+tags: ["tech", "ruby"]
 ---
 
 irb-remoteというGemを作ったので紹介します。
