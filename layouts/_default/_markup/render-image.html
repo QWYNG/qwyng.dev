@@ -33,7 +33,9 @@
     {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
     {{- if not $fallback -}}{{- $fallback = $full -}}{{- end -}}
   {{- end -}}
-  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 750px) 96vw, 720px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 750px) 96vw, 720px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
 {{- else -}}
-  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
 {{- end -}}
+{{- /* ![alt](image.png "キャプション")。画像は<p>の中に入るので、figureではなくspanを使う */ -}}
+{{- with .Title }}<span class="caption">{{ . }}</span>{{ end -}}

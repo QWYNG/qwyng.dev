@@ -1,0 +1,37 @@
+{{- /*
+  リンクカード: {{< ogp "https://example.com/page" >}}
+  題名・説明・画像は、ビルド時に相手のページのOGPから読む。読めなければURLだけのカードになる。
+*/ -}}
+{{- $url := .Get "url" | default (.Get 0) -}}
+{{- $u := urls.Parse $url -}}
+{{- $og := dict -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- warnf "ogp shortcode: %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- range findRE `(?is)<meta\s[^>]*>` .Content -}}
+      {{- $key := findRESubmatch `(?i)\sproperty\s*=\s*["']?og:(title|description|image)["'\s/>]` . 1 -}}
+      {{- $val := findRESubmatch `(?is)\scontent\s*=\s*(?:"([^"]*)"|'([^']*)')` . 1 -}}
+      {{- if and $key $val -}}
+        {{- $k := index $key 0 1 | lower -}}
+        {{- $v := printf "%s%s" (index $val 0 1) (index $val 0 2) | htmlUnescape | strings.TrimSpace -}}
+        {{- if and $v (not (index $og $k)) -}}{{- $og = merge $og (dict $k $v) -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $og.title -}}{{- warnf "ogp shortcode: no og:title: %s" $url -}}{{- end -}}
+  {{- else -}}
+    {{- warnf "ogp shortcode: not found: %s" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- $img := $og.image | default "" -}}
+{{- if hasPrefix $img "//" -}}{{- $img = printf "%s:%s" $u.Scheme $img -}}
+{{- else if hasPrefix $img "/" -}}{{- $img = printf "%s://%s%s" $u.Scheme $u.Host $img -}}
+{{- end -}}
+<a class="link-card" href="{{ $url }}" target="_blank" rel="noopener">
+  {{- with $img }}<img class="link-card__image" src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+  <span class="link-card__body">
+    <span class="link-card__title">{{ $og.title | default $url }}</span>
+    {{- with $og.description }}<span class="link-card__desc">{{ . }}</span>{{ end }}
+    <span class="link-card__host">{{ $u.Host }}</span>
+  </span>
+</a>

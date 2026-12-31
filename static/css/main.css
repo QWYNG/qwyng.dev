@@ -106,7 +106,8 @@ main:has(> .author) { padding-top: .25rem; }
 .prose blockquote { margin: 1.6em 0; padding: .1em 0 .1em 1.25em; border-left: 3px solid var(--accent); color: var(--muted); }
 .prose hr { margin: 3em 0; border: 0; border-top: 1px solid var(--line); }
 .prose figure { margin: 1.6em 0; }
-.prose figcaption { color: var(--muted); font-size: .875rem; }
+.prose figcaption, .prose .caption { display: block; color: var(--muted); font-size: .875rem; text-align: center; }
+.prose img:has(+ figcaption, + .caption) { display: block; margin-inline: auto; }
 .prose iframe, .prose video { max-width: 100%; }
 .prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9375rem; line-height: 1.6; }
 .prose th, .prose td { padding: .5em .75em; border: 1px solid var(--line); text-align: left; }
@@ -160,6 +161,15 @@ code { font-family: var(--mono); font-size: .875em; }
 .toc { margin: 1.6em 0; padding: 1rem 1.25rem; border-radius: 8px; background: var(--surface); font-size: .9375rem; line-height: 1.7; }
 .prose .toc__title { margin: 0 0 .4em; font-weight: 700; }
 .prose .toc ul { margin: 0; padding-left: 1.3em; }
+
+/* {{< ogp >}} */
+.link-card { display: flex; gap: 1.1rem; align-items: center; margin: 1.6em 0; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: .9375rem; line-height: 1.6; text-decoration: none; }
+.link-card:hover { border-color: var(--accent); color: var(--text); }
+.link-card__image { flex: none; max-width: min(35%, 200px); max-height: 150px; border-radius: 4px; }
+.link-card__body { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.link-card__title { font-size: 1rem; font-weight: 600; }
+.link-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); font-size: .875rem; }
+.link-card__host { color: var(--muted); font-size: .8125rem; }
 
 /* {{< github >}} */
 .gh-card { display: flex; gap: .9rem; align-items: center; margin: 1.6em 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: .9375rem; line-height: 1.5; text-decoration: none; }
