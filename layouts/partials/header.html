@@ -1,8 +1,5 @@
 <header class="site-header wrap">
-  <a class="site-title" href="{{ "/" | relURL }}">
-    <img src="/android-chrome-192x192.png" alt="" width="36" height="36">
-    <span>{{ site.Title }}</span>
-  </a>
+  <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
   <nav aria-label="メインメニュー">
     <ul>
       {{ $page := . }}

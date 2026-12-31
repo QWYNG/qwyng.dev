@@ -6,7 +6,7 @@ title = "QWYNG.dev"
 googleAnalytics = "G-9JVVYL7X5D"
 
 [params]
-  paginate = 5
+  paginate = 10
 
   # OGP default image (used when page doesn't specify og_image/images)
   # Can be absolute URL (https://...) or a path under /static (e.g. "/android-chrome-384x384.png").
@@ -18,7 +18,7 @@ googleAnalytics = "G-9JVVYL7X5D"
 
   # Author information
   author = "QWYNG (Hiroaki Osawa)"
-  bio = "QWYNG(Hiroaki Osawa)という人間のブログです ワイワイ"
+  bio = "QWYNGはクワイングと読みます。色々書きます。ワイワイ"
 
 [menu]
   [[menu.main]]

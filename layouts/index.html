@@ -1,9 +1,9 @@
 {{ define "main" }}
 {{ $posts := where (where site.RegularPages "Type" "posts") ".Params.hidden" "!=" "true" }}
 {{ $paginator := .Paginate $posts site.Params.paginate }}
+{{ partial "siteinfo.html" . }}
 <div class="post-list">
   {{ range $paginator.Pages }}{{ .Render "li" }}{{ end }}
 </div>
 {{ partial "pagination.html" $paginator }}
-{{ partial "siteinfo.html" . }}
 {{ end }}

@@ -14,7 +14,6 @@
   </div>
   {{ if $isPost }}
   <footer class="post-footer">
-    {{ partial "support.html" . }}
     {{ if or .NextInSection .PrevInSection }}
     <nav class="post-nav" aria-label="前後の記事">
       {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><span>新しい記事</span>{{ .Title }}</a>{{ end }}
@@ -25,6 +24,5 @@
   {{ else if not .Date.IsZero }}
   <p class="muted">最終更新 {{ partial "timestamp.html" . }}</p>
   {{ end }}
-  {{ partial "siteinfo.html" . }}
 </article>
 {{ end }}
